@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../styles/car.css">
+    <title>Car game</title>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                logo
+            </div>
+
+            <div class="menu">
+                <a href="#footer" class="about item">about</a>
+                <a href="#info" class="guide item">how to play</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <div class="row">
+            <p id="status">1200</p>
+            <div class="path">
+                <img src="https://imgs.search.brave.com/9JrKj9sjxSVgYnSyplLblXczvm9FcibStXgqS6baBzc/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9jZG4t/aWNvbnMtcG5nLmZy/ZWVwaWsuY29tLzI1/Ni80MTYvNDE2Nzc2/LnBuZz9zZW10PWFp/c193aGl0ZV9sYWJl/bA"
+                    alt="Car" id="car">
+            </div>
+            <div class="event_btn">
+                <button id="left">left</button>
+                <button id="right">right</button>
+            </div>
+        </div>
+
+        <div class="info" id="info">
+            <button class="slider-btn prev-btn" id="slide-left">&#10094;</button>
+
+            <div class="info-in">
+                <div class="info-image">
+                    <img src="../images/car.jpg" alt="Car Game" id="game-img">
+                </div>
+
+                <div class="info-zone">
+                    <h2 id="game-title">Futuristic Racing</h2>
+                    <p class="game-info" id="game-desc">
+                        Drive a futuristic neon car at insane speeds!
+                        track, and set the best lap time.
+                    </p>
+                    <div class="game-controls">
+                        <span>Controls:</span>
+                        <span id="slider-game-controls">Left / Right buttons on screen.</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="slider-btn next-btn" id="slide-right">&#10095;</button>
+        </div>
+
+    </div>
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="footer-logo">Logo
+                    <img src="" alt="">
+                </div>
+                <div class="footer-games">
+                    <h4>Our Games</h4>
+                    <div class="games-list">
+                        <a href="#" onclick="openGame('../pages/minesweeper.html')">Minesweeper</a>
+                        <a href="#" onclick="openGame('../pages/rps.html')">Rock Paper Scissors</a>
+                        <a href="#" onclick="openGame('../pages/quiz.html')">Quiz Game</a>
+                        <a href="#" onclick="openGame('../pages/hangman.html')">Hangman</a>
+                        <a href="#" onclick="openGame('../pages/car.html')">Car Game</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../scripts/car.js"></script>
+</body>
+
+</html>

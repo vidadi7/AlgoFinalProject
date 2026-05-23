@@ -5,13 +5,97 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../styles/main.css">
-    <title>Document</title>
+    <title>Games</title>
 </head>
 
 <body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                logo
+            </div>
+
+            <div class="menu">
+                <a href="#footer" class="about item">about</a>
+                <a href="#info" class="guide item">how to play</a>
+            </div>
+        </nav>
+    </header>
+
     <div class="container">
-        <div class="header"></div>
+
+        <div class="best_game">
+            <p class="game-description">Minesweeper</p>
+            <img src="../images/minesweeper.png" alt="Minesweeper">
+        </div>
+
+        <div class="games-grid">
+            <div class="game-card" id="rps">
+                <img src="../images/rps.png" alt="RPS">
+                <p>Rock Paper Scissors</p>
+            </div>
+
+            <div class="game-card" id="quiz">
+                <img src="../images/quiz.jpg" alt="Quiz">
+                <p>Quiz Game</p>
+            </div>
+
+            <div class="game-card" id="hangman">
+                <img src="../images/hangman.jpg" alt="Hangman">
+                <p>Hangman</p>
+            </div>
+
+            <div class="game-card" id="car">
+                <img src="../images/car.jpg" alt="Car">
+                <p>Car Game</p>
+            </div>
+        </div>
+
+        <div class="info" id="info">
+            <button class="slider-btn prev-btn" id="slide-left">&#10094;</button>
+
+            <div class="info-in">
+                <div class="info-image">
+                    <img src="../images/car.jpg" alt="Car Game" id="game-img">
+                </div>
+
+                <div class="info-zone">
+                    <h2 id="game-title">Futuristic Racing</h2>
+                    <p class="game-info" id="game-desc">
+                        Drive a futuristic neon car at insane speeds!
+                        track, and set the best lap time.
+                    </p>
+                    <div class="game-controls">
+                        <span>Controls:</span>
+                        <span id="slider-game-controls">Left / Right buttons on screen.</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="slider-btn next-btn" id="slide-right">&#10095;</button>
+        </div>
     </div>
+
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="footer-logo">Logo
+                    <img src="" alt="">
+                </div>
+                <div class="footer-games">
+                    <h4>Our Games</h4>
+                    <div class="games-list">
+                        <a href="#" onclick="openGame('../pages/minesweeper.html')">Minesweeper</a>
+                        <a href="#" onclick="openGame('../pages/rps.html')">Rock Paper Scissors</a>
+                        <a href="#" onclick="openGame('../pages/quiz.html')">Quiz Game</a>
+                        <a href="#" onclick="openGame('../pages/hangman.html')">Hangman</a>
+                        <a href="#" onclick="openGame('../pages/car.html')">Car Game</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
     <script src="../scripts/main.js"></script>
 </body>
 
