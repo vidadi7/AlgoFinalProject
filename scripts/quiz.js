@@ -202,3 +202,8 @@ btnRight.addEventListener("click", () => {
     }
     updateSlider(currentIdx);
 });
+
+
+function openGame(path) {
+    window.location.href = path;
+}

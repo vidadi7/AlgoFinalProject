@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- <link rel="stylesheet" href="../styles/minesweeper.css"> -->
+    <link rel="stylesheet" href="minesweeper.css">
+    <title>Minesweeper</title>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="" alt="">
+                <p onclick="window.location.href='../pages/main.html'" style="cursor: pointer;">logo</p>
+            </div>
+
+            <div class="menu">
+                <a href="#footer" class="about item">About</a>
+                <a href="#info" class="guide item">How to play</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <button id="restart-btn">Restart Game</button>
+        <p class="mineP">Mines left: <span id="mines-count">10</span></p>
+        <div id="game-board"></div>
+    </div>
+
+    <div class="info" id="info">
+        <button class="slider-btn prev-btn" id="slide-left">&#10094;</button>
+
+        <div class="info-in">
+            <div class="info-image">
+                <img src="../images/rps.png" alt="Game Image" id="game-img">
+            </div>
+
+            <div class="info-zone">
+                <h2 id="game-title">Rock Paper Scissors</h2>
+                <p class="game-info" id="game-desc">
+                    The classic game with a toxic-neon redesign. Choose your weapon, play against the computer, and win
+                    the cyber championship!
+                </p>
+                <div class="game-controls">
+                    <span>Controls:</span>
+                    <span id="slider-controls">Select Rock, Paper, or Scissors, then click 'Play Round'.</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="slider-btn next-btn" id="slide-right">&#10095;</button>
+    </div>
+
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="footer-logo">Logo</div>
+                <div class="footer-games">
+                    <h4>Our Games</h4>
+                    <div class="games-list">
+                        <a href="../pages/minesweeper.html">Minesweeper</a>
+                        <a href="../pages/rps.html">Rock Paper Scissors</a>
+                        <a href="../pages/quiz.html">Quiz Game</a>
+                        <a href="../pages/hangman.html">Hangman</a>
+                        <a href="../pages/car.html">Car Game</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- <script src="../scripts/minesweeper.js"></script> -->
+    <script src="minesweeper.js"></script>
+</body>
+
+</html>

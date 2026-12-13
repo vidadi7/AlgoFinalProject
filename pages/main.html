@@ -12,12 +12,13 @@
     <header>
         <nav class="navbar">
             <div class="logo">
-                logo
+                <img src="" alt="">
+                <p onclick="openGame('../pages/main.html')">logo</p>
             </div>
 
             <div class="menu">
-                <a href="#footer" class="about item">about</a>
-                <a href="#info" class="guide item">how to play</a>
+                <a href="#footer" class="about item">About</a>
+                <a href="#info" class="guide item">How to play</a>
             </div>
         </nav>
     </header>
@@ -29,7 +30,7 @@
             <img src="../images/minesweeper.png" alt="Minesweeper">
         </div>
 
-        <div class="games-grid">
+        <div class="games">
             <div class="game-card" id="rps">
                 <img src="../images/rps.png" alt="RPS">
                 <p>Rock Paper Scissors</p>
@@ -63,11 +64,10 @@
                     <h2 id="game-title">Futuristic Racing</h2>
                     <p class="game-info" id="game-desc">
                         Drive a futuristic neon car at insane speeds!
-                        track, and set the best lap time.
                     </p>
                     <div class="game-controls">
                         <span>Controls:</span>
-                        <span id="slider-game-controls">Left / Right buttons on screen.</span>
+                        <span id="game-controls">Left / Right buttons on screen.</span>
                     </div>
                 </div>
             </div>

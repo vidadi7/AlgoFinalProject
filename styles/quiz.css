@@ -26,6 +26,7 @@ header {
 }
 
 .logo {
+    cursor: pointer;
     font-size: 24px;
     font-weight: bold;
     color: #00f0ff;
@@ -63,9 +64,9 @@ header {
     width: 100%;
     padding: 20px;
     flex-direction: column;
-    gap :50px
+    gap: 50px
 }
-    
+
 .content {
     background-color: #16161f;
     color: #ffffff;
@@ -263,16 +264,12 @@ header {
 }
 
 .footer-logo {
+    cursor: pointer;
     font-size: 20px;
     font-weight: bold;
     color: #00f0ff;
     letter-spacing: 1.5px;
     text-shadow: 0 0 8px rgba(0, 240, 255, 0.2);
-}
-
-.footer-credits {
-    font-size: 14px;
-    color: #6a6a77;
 }
 
 .footer-games h4 {
@@ -289,7 +286,8 @@ header {
     gap: 10px;
 }
 
-.games-list a {
+.games-list a,
+.footer-item {
     color: #bbbbcc;
     text-decoration: none;
     font-size: 14px;

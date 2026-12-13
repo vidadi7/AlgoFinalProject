@@ -4,8 +4,9 @@ const hangman = document.getElementById('hangman');
 const car = document.getElementById('car');
 
 function openGame(path) {
-    window.open(path, '_blank');
+    window.location.href = path;
 }
+
 
 rps.onclick = function () {
     openGame('../pages/rps.html');
@@ -52,20 +53,20 @@ const gamesData = [
 ];
 
 let currentIdx = 0;
-const imgElement = document.getElementById("game-img");
-const titleElement = document.getElementById("game-title");
-const descElement = document.getElementById("game-desc");
-const controlsElement = document.getElementById("game-controls");
+const img = document.getElementById("game-img");
+const title = document.getElementById("game-title");
+const desc = document.getElementById("game-desc");
+const control = document.getElementById("game-controls");
 
 const btnLeft = document.getElementById("slide-left");
 const btnRight = document.getElementById("slide-right");
 
 function updateSlider(index) {
     const game = gamesData[index];
-    imgElement.src = game.image;
-    titleElement.textContent = game.title;
-    descElement.textContent = game.desc;
-    controlsElement.textContent = game.controls;
+    img.src = game.image;
+    title.textContent = game.title;
+    desc.textContent = game.desc;
+    control.textContent = game.controls;
 }
 
 btnLeft.addEventListener("click", () => {
