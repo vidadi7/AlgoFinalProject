@@ -108,8 +108,8 @@ const gamesData = [
     },
     {
         title: "Futuristic Racing",
-        image: "../images/car.jpg",
-        desc: "Drive a futuristic neon car at insane speeds!",
+        image: "../images/pacman.jpg",
+        desc: "Drive a futuristic neon pacman at insane speeds!",
         controls: "Left / Right buttons on screen."
     }
 ];

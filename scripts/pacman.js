@@ -1,6 +1,6 @@
 const leftbtn = document.querySelector("#left")
 const rightbtn = document.querySelector("#right")
-const car = document.getElementById("car")
+const pacman = document.getElementById("pacman")
 const status = document.getElementById("status")
 
 let count = 0
@@ -12,7 +12,7 @@ function LeftBtn() {
     }
 
     count -= 200
-    car.style.transform = `translateX(${count}px)`
+    pacman.style.transform = `translateX(${count}px)`
     status.innerHTML = `${mesafe - count}`
 }
 
@@ -22,7 +22,7 @@ function Rightbtn() {
     }
 
     count += 200
-    car.style.transform = `translateX(${count}px)`
+    pacman.style.transform = `translateX(${count}px)`
     status.innerHTML = `${mesafe - count}`
 }
 
@@ -56,8 +56,8 @@ const gamesData = [
     },
     {
         title: "Futuristic Racing",
-        image: "../images/car.jpg",
-        desc: "Drive a futuristic neon car at insane speeds!",
+        image: "../images/pacman.jpg",
+        desc: "Drive a futuristic neon pacman at insane speeds!",
         controls: "Left / Right buttons on screen."
     }
 ];

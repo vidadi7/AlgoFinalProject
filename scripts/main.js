@@ -1,12 +1,18 @@
+const bestGame = document.querySelector('.best_game');
 const rps = document.getElementById('rps');
 const quiz = document.getElementById('quiz');
 const hangman = document.getElementById('hangman');
-const car = document.getElementById('car');
+const pacman = document.getElementById('pacman');
 
 function openGame(path) {
     window.location.href = path;
 }
 
+if (bestGame) {
+    bestGame.onclick = function () {
+        openGame('../pages/minesweeper.html');
+    };
+}
 
 rps.onclick = function () {
     openGame('../pages/rps.html');
@@ -20,10 +26,9 @@ hangman.onclick = function () {
     openGame('../pages/hangman.html');
 };
 
-car.onclick = function () {
-    openGame('../pages/car.html');
+pacman.onclick = function () {
+    openGame('../pages/pacman.html');
 };
-
 
 const gamesData = [
     {
@@ -45,10 +50,10 @@ const gamesData = [
         controls: "Click letters on the virtual keyboard."
     },
     {
-        title: "Futuristic Racing",
-        image: "../images/car.jpg",
-        desc: "Drive a futuristic neon car at insane speeds!",
-        controls: "Left / Right buttons on screen."
+        title: "Pacman Game",
+        image: "../images/pacman.jpg",
+        desc: "Navigate the neon maze, collect dots, and dodge ghosts at high speed!",
+        controls: "Arrow keys or Left / Right buttons on screen."
     }
 ];
 
@@ -64,6 +69,7 @@ const btnRight = document.getElementById("slide-right");
 function updateSlider(index) {
     const game = gamesData[index];
     img.src = game.image;
+    img.alt = game.title;
     title.textContent = game.title;
     desc.textContent = game.desc;
     control.textContent = game.controls;

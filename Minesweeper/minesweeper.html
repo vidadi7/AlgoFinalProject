@@ -12,9 +12,9 @@
 <body>
     <header>
         <nav class="navbar">
-            <div class="logo">
+            <div class="logo" id="nav-logo">
                 <img src="" alt="">
-                <p onclick="window.location.href='../pages/main.html'" style="cursor: pointer;">logo</p>
+                <p>logo</p>
             </div>
 
             <div class="menu">
@@ -24,48 +24,58 @@
         </nav>
     </header>
 
-    <div class="container">
-        <button id="restart-btn">Restart Game</button>
-        <p class="mineP">Mines left: <span id="mines-count">10</span></p>
-        <div id="game-board"></div>
-    </div>
+    <main class="game-wrapper">
+        <div class="game-panel">
+            <h1>Minesweeper</h1>
 
-    <div class="info" id="info">
-        <button class="slider-btn prev-btn" id="slide-left">&#10094;</button>
-
-        <div class="info-in">
-            <div class="info-image">
-                <img src="../images/rps.png" alt="Game Image" id="game-img">
+            <div class="stats-group">
+                <div class="stat-box">Mines: <span>10</span></div>
+                <div class="stat-box">Time: <span id="timer">0</span>s</div>
+                <button type="button" id="restart-btn" class="restart-btn">Restart</button>
             </div>
 
-            <div class="info-zone">
-                <h2 id="game-title">Rock Paper Scissors</h2>
-                <p class="game-info" id="game-desc">
-                    The classic game with a toxic-neon redesign. Choose your weapon, play against the computer, and win
-                    the cyber championship!
-                </p>
-                <div class="game-controls">
-                    <span>Controls:</span>
-                    <span id="slider-controls">Select Rock, Paper, or Scissors, then click 'Play Round'.</span>
-                </div>
-            </div>
+            <div id="status-text" class="status-text"></div>
+            <div id="board" class="board"></div>
         </div>
 
-        <button class="slider-btn next-btn" id="slide-right">&#10095;</button>
-    </div>
+        <div class="info" id="info">
+            <button class="slider-btn prev-btn" id="slide-left">&#10094;</button>
+
+            <div class="info-in">
+                <div class="info-image">
+                    <img src="../images/pacman.jpg" alt="pacman Game" id="game-img">
+                </div>
+
+                <div class="info-zone">
+                    <h2 id="game-title">Futuristic Racing</h2>
+                    <p class="game-info" id="game-desc">
+                        Drive a futuristic neon pacman at insane speeds!
+                    </p>
+                    <div class="game-controls">
+                        <span>Controls:</span>
+                        <span id="game-controls">Left / Right buttons on screen.</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="slider-btn next-btn" id="slide-right">&#10095;</button>
+        </div>
+    </main>
 
     <footer class="footer" id="footer">
         <div class="footer-content">
             <div class="footer-info">
-                <div class="footer-logo">Logo</div>
+                <div class="footer-logo" id="footer-logo">Logo
+                    <img src="" alt="">
+                </div>
                 <div class="footer-games">
                     <h4>Our Games</h4>
                     <div class="games-list">
-                        <a href="../pages/minesweeper.html">Minesweeper</a>
-                        <a href="../pages/rps.html">Rock Paper Scissors</a>
-                        <a href="../pages/quiz.html">Quiz Game</a>
-                        <a href="../pages/hangman.html">Hangman</a>
-                        <a href="../pages/car.html">Car Game</a>
+                        <a href="minesweeper.html">Minesweeper</a>
+                        <a href="rps.html">Rock Paper Scissors</a>
+                        <a href="quiz.html">Quiz Game</a>
+                        <a href="hangman.html">Hangman</a>
+                        <a href="pacman.html">Pacman Game</a>
                     </div>
                 </div>
             </div>
