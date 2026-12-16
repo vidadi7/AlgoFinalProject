@@ -1,11 +1,10 @@
+/* Базовый сброс и шрифт страницы Quiz */
 * {
     padding: 0;
     margin: 0;
     box-sizing: border-box;
     font-family: 'Segoe UI', sans-serif;
 }
-
-/* //////////////////////////////////////// NAV \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
 
 header {
     width: 100%;
@@ -52,9 +51,6 @@ header {
     color: #ff007f;
 }
 
-/* /////////////////////////////////////// BODY \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
-
-
 .container {
     background-color: #0d0d11;
     display: flex;
@@ -64,9 +60,10 @@ header {
     width: 100%;
     padding: 20px;
     flex-direction: column;
-    gap: 50px
+    gap: 50px;
 }
 
+/* Карточка вопроса и варианты ответа */
 .content {
     background-color: #16161f;
     color: #ffffff;
@@ -133,7 +130,7 @@ header {
     box-shadow: 0 0 12px rgba(255, 0, 127, 0.3);
     background-color: #252538;
 }
-
+/* Блок слайдера описания игр */
 .info {
     display: flex;
     align-items: center;
@@ -159,7 +156,7 @@ header {
 
 .info-image {
     flex: 1;
-    max-width: 400px;
+    max-width: 360px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -167,11 +164,11 @@ header {
 
 .info-image img {
     width: 100%;
-    height: auto;
-    max-height: 240px;
+    height: 200px;
     object-fit: cover;
     border-radius: 15px;
     border: 1px solid rgba(255, 255, 255, 0.05);
+    display: block;
 }
 
 .info-zone {
@@ -233,8 +230,7 @@ header {
     transform: scale(1.1);
 }
 
-/* //////////////////////////////////// FOOTER \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
-
+/* Подвал и адаптивность */
 .footer {
     width: 100%;
     background-color: #0d0d11;
@@ -258,9 +254,11 @@ header {
 
 .footer-info {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
-    max-width: 300px;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 40px;
+    width: 100%;
 }
 
 .footer-logo {
@@ -297,4 +295,15 @@ header {
 .games-list a:hover {
     color: #00f0ff;
     padding-left: 5px;
+}
+
+@media (max-width: 700px) {
+    .info-in {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .info-zone {
+        text-align: center;
+    }
 }

@@ -1,3 +1,4 @@
+/* Базовый сброс и шрифт страницы Minesweeper */
 * {
     margin: 0;
     padding: 0;
@@ -63,6 +64,7 @@ body {
     align-items: center;
 }
 
+/* Центральная игровая панель и сетка мин */
 .game-wrapper {
     width: 100%;
     max-width: 1200px;
@@ -151,7 +153,7 @@ body {
     color: #ff007f;
     font-weight: 700;
 }
-
+/* Сетка 9x9 и состояния ячеек */
 .board {
     display: grid;
     grid-template-columns: repeat(9, auto);
@@ -196,6 +198,7 @@ body {
     border-color: #ff007f;
 }
 
+/* Цвета цифр соседних мин */
 .cell.n1 { color: #00f0ff; }
 .cell.n2 { color: #39ff14; }
 .cell.n3 { color: #ff007f; }
@@ -205,6 +208,7 @@ body {
 .cell.n7 { color: #f15bb5; }
 .cell.n8 { color: #bbbbcc; }
 
+/* Блок слайдера описания игр */
 .info {
     display: flex;
     align-items: center;
@@ -230,7 +234,7 @@ body {
 
 .info-image {
     flex: 1;
-    max-width: 400px;
+    max-width: 360px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -238,11 +242,11 @@ body {
 
 .info-image img {
     width: 100%;
-    height: auto;
-    max-height: 240px;
+    height: 200px;
     object-fit: cover;
     border-radius: 15px;
     border: 1px solid rgba(255, 255, 255, 0.05);
+    display: block;
 }
 
 .info-zone {
@@ -304,6 +308,7 @@ body {
     transform: scale(1.1);
 }
 
+/* Подвал и адаптивность */
 .footer {
     width: 100%;
     background-color: #0d0d11;
@@ -363,4 +368,15 @@ body {
 .games-list a:hover {
     color: #00f0ff;
     padding-left: 5px;
+}
+
+@media (max-width: 700px) {
+    .info-in {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .info-zone {
+        text-align: center;
+    }
 }

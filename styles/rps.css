@@ -1,10 +1,9 @@
+/* Базовый сброс и шрифт страницы Rock Paper Scissors */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-
-/* //////////////////////////////////////// NAV \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
 
 header {
     width: 100%;
@@ -51,8 +50,6 @@ header {
     color: #ff007f;
 }
 
-/* /////////////////////////////////////// BODY \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
-
 body {
     background-color: #0d0d11;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -68,8 +65,11 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    width: 100%;
+    padding: 0 20px;
 }
 
+/* Игровая карточка, кнопки выбора и старт раунда */
 .content {
     margin: 20px 0 40px 0;
     background-color: #16161f;
@@ -78,7 +78,8 @@ body {
     text-align: center;
     border: 1px solid rgba(0, 240, 255, 0.1);
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 240, 255, 0.05);
-    width: 380px;
+    width: 100%;
+    max-width: 380px;
 }
 
 h1 {
@@ -99,8 +100,8 @@ h1 {
     padding: 12px 18px;
     border: 1px solid rgba(0, 240, 255, 0.2);
     border-radius: 12px;
-    background-color: #1f1f2e !important;
-    color: #ffffff !important;
+    background-color: #1f1f2e;
+    color: #ffffff;
     cursor: pointer;
     transition: all 0.3s ease;
     font-weight: bold;
@@ -148,7 +149,7 @@ h1 {
     font-size: 1.1rem;
     color: #8f8f9d;
 }
-
+/* Блок слайдера описания игр */
 .info {
     display: flex;
     align-items: center;
@@ -174,7 +175,7 @@ h1 {
 
 .info-image {
     flex: 1;
-    max-width: 400px;
+    max-width: 360px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -182,11 +183,11 @@ h1 {
 
 .info-image img {
     width: 100%;
-    height: auto;
-    max-height: 240px;
+    height: 200px;
     object-fit: cover;
     border-radius: 15px;
     border: 1px solid rgba(255, 255, 255, 0.05);
+    display: block;
 }
 
 .info-zone {
@@ -248,8 +249,7 @@ h1 {
     transform: scale(1.1);
 }
 
-/* //////////////////////////////////// FOOTER \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
-
+/* Подвал и адаптивность */
 .footer {
     width: 100%;
     background-color: #0d0d11;
@@ -273,9 +273,11 @@ h1 {
 
 .footer-info {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
-    max-width: 300px;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 40px;
+    width: 100%;
 }
 
 .footer-logo {
@@ -312,4 +314,15 @@ h1 {
 .games-list a:hover {
     color: #00f0ff;
     padding-left: 5px;
+}
+
+@media (max-width: 700px) {
+    .info-in {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .info-zone {
+        text-align: center;
+    }
 }

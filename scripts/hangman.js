@@ -1,3 +1,4 @@
+// Словарь слов и подсказок для игры Hangman
 const wordList = [
     { word: "javascript", hint: "The language of the web" },
     { word: "browser", hint: "A software application for accessing websites" },
@@ -10,7 +11,6 @@ const wordList = [
     { word: "keyboard", hint: "The device you use to type on a computer" },
     { word: "monitor", hint: "An output device that displays information in pictorial form" },
     { word: "macropad", hint: "A small keyboard with programmable keys" },
-
     { word: "mountain", hint: "A large natural elevation of the earth's surface" },
     { word: "ocean", hint: "A very large expanse of sea" },
     { word: "forest", hint: "A large area covered chiefly with trees and undergrowth" },
@@ -18,14 +18,12 @@ const wordList = [
     { word: "volcano", hint: "A mountain that can erupt with lava" },
     { word: "waterfall", hint: "A stream of water that falls from a height" },
     { word: "desert", hint: "A dry, sandy area with very little water" },
-
     { word: "apple", hint: "A round fruit that can be red, green, or yellow" },
     { word: "banana", hint: "A long curved fruit which grows in clusters" },
     { word: "pizza", hint: "Italian dish consisting of a flat base of dough with toppings" },
     { word: "chocolate", hint: "A sweet, usually brown, food made from roasted cacao seeds" },
     { word: "window", hint: "An opening in a wall or door that is fitted with glass" },
     { word: "mirror", hint: "A surface that reflects a clear image" },
-
     { word: "painting", hint: "A picture made using paint" },
     { word: "guitar", hint: "A musical instrument with six strings" },
     { word: "victory", hint: "An act of defeating an enemy or opponent in a competition" },
@@ -34,13 +32,13 @@ const wordList = [
     { word: "puzzle", hint: "A game or problem that tests a person's ingenuity" },
     { word: "shadow", hint: "A dark area or shape produced by an object blocking light" },
     { word: "adventure", hint: "An unusual and exciting experience" },
-
     { word: "galaxy", hint: "A system of millions or billions of stars" },
     { word: "universe", hint: "All existing matter and space considered as a whole" },
     { word: "rocket", hint: "A vehicle used to travel into space" },
     { word: "satellite", hint: "An artificial body placed in orbit round the earth" }
 ];
 
+// Состояние раунда Hangman
 let currentWord;
 let mistakes = 0;
 let guessedLetters = [];
@@ -54,6 +52,7 @@ const gameOverArea = document.querySelector("#game-over");
 const statusMessage = document.querySelector("#status-message");
 const resetBtn = document.querySelector("#reset-btn");
 
+// Запуск нового раунда: выбор слова, подсказки и сброс ошибок
 function initGame() {
     mistakes = 0;
     guessedLetters = [];
@@ -62,10 +61,8 @@ function initGame() {
     const randomObj = wordList[randomIndex];
 
     currentWord = randomObj.word;
-    const hint = randomObj.hint;
-
+    hintText.textContent = randomObj.hint;
     mistakeCount.textContent = mistakes;
-    hintText.textContent = hint;
     gameOverArea.className = "game-over-hidden";
 
     const buttons = keyboard.querySelectorAll("button");
@@ -76,6 +73,7 @@ function initGame() {
     renderWord();
 }
 
+// Отрисовка угаданных букв и пропусков ("_") + проверка победы
 function renderWord() {
     let resultString = "";
     const lettersArray = currentWord.split("");
@@ -83,8 +81,7 @@ function renderWord() {
     lettersArray.forEach(function (letter) {
         if (guessedLetters.includes(letter)) {
             resultString = resultString + letter;
-        }
-        else {
+        } else {
             resultString = resultString + "_";
         }
     });
@@ -96,6 +93,7 @@ function renderWord() {
     }
 }
 
+// Создание кнопок клавиатуры a-z и обработка нажатий букв
 const alphabet = "abcdefghijklmnopqrstuvwxyz";
 const alphabetArray = alphabet.split("");
 
@@ -103,14 +101,13 @@ alphabetArray.forEach(function (letter) {
     const btn = document.createElement("button");
     btn.innerText = letter;
 
-    btn.addEventListener("click", function () {
+    btn.onclick = function () {
         guessedLetters.push(letter);
         btn.disabled = true;
 
         if (currentWord.includes(letter)) {
             renderWord();
-        }
-        else {
+        } else {
             mistakes = mistakes + 1;
             mistakeCount.textContent = mistakes;
         }
@@ -118,13 +115,14 @@ alphabetArray.forEach(function (letter) {
         if (mistakes >= maxMistakes) {
             finishGame(false);
         }
-    });
+    };
 
     keyboard.appendChild(btn);
 });
 
-function finishGame(Victory) {
-    if (Victory === true) {
+// Завершение раунда и блокировка клавиатуры
+function finishGame(victory) {
+    if (victory === true) {
         statusMessage.textContent = "You Won! 🎉";
         statusMessage.style.color = "#27ae60";
     } else {
@@ -140,13 +138,10 @@ function finishGame(Victory) {
     });
 }
 
-resetBtn.addEventListener("click", initGame);
+resetBtn.onclick = initGame;
 
 initGame();
-
-
-
-
+// Данные для нижнего слайдера игр
 const gamesData = [
     {
         title: "Rock Paper Scissors",
@@ -167,47 +162,47 @@ const gamesData = [
         controls: "Click letters on the virtual keyboard."
     },
     {
-        title: "Futuristic Racing",
-        image: "../images/pacman.jpg",
-        desc: "Drive a futuristic neon pacman at insane speeds!",
-        controls: "Left / Right buttons on screen."
+        title: "Pacman Game",
+        image: "../images/pacman.png",
+        desc: "Collect all dots along the path and reach the flag.",
+        controls: "Arrow keys, WASD or buttons under the board."
     }
 ];
 
+// Переключение слайдов в нижнем блоке описания игр
 let currentIdx = 0;
 const img = document.getElementById("game-img");
 const title = document.getElementById("game-title");
 const desc = document.getElementById("game-desc");
 const control = document.getElementById("game-controls");
-
 const btnLeft = document.getElementById("slide-left");
 const btnRight = document.getElementById("slide-right");
 
 function updateSlider(index) {
     const game = gamesData[index];
     img.src = game.image;
+    img.alt = game.title;
     title.textContent = game.title;
     desc.textContent = game.desc;
     control.textContent = game.controls;
 }
 
-btnLeft.addEventListener("click", () => {
+btnLeft.onclick = function () {
     currentIdx--;
     if (currentIdx < 0) {
         currentIdx = gamesData.length - 1;
     }
     updateSlider(currentIdx);
-});
+};
 
-btnRight.addEventListener("click", () => {
+btnRight.onclick = function () {
     currentIdx++;
     if (currentIdx >= gamesData.length) {
         currentIdx = 0;
     }
     updateSlider(currentIdx);
-});
+};
 
 function openGame(path) {
     window.location.href = path;
 }
-

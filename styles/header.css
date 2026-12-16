@@ -1,0 +1,44 @@
+header {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background-color: #0d0d11;
+}
+
+.navbar {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+}
+
+.logo {
+    cursor: pointer;
+    font-size: 24px;
+    font-weight: bold;
+    color: #00f0ff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+}
+
+.menu {
+    display: flex;
+    gap: 30px;
+}
+
+.menu .item {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.menu .item:hover {
+    color: #ff007f;
+}

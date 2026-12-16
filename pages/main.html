@@ -4,16 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Подключаем общие стили главной страницы -->
     <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/header.css">
     <title>Games</title>
 </head>
 
 <body>
+    <!-- Шапка сайта: логотип возвращает на главную, ссылки ведут к описанию и подвалу -->
     <header>
         <nav class="navbar">
-            <div class="logo">
-                <img src="" alt="">
-                <p onclick="openGame('../pages/main.html')">logo</p>
+            <div class="logo" onclick="openGame('../pages/main.html')">
+                <img src="../images/logo.png" alt="">
+                <p>logo</p>
             </div>
 
             <div class="menu">
@@ -24,20 +27,21 @@
     </header>
 
     <div class="container">
-
+        <!-- Главная карточка игры Minesweeper -->
         <div class="best_game">
             <p class="game-description">Minesweeper</p>
             <img src="../images/minesweeper.png" alt="Minesweeper">
         </div>
 
+        <!-- Карточки остальных игр -->
         <div class="games">
             <div class="game-pacmand" id="rps">
-                <img src="../images/rps.png" alt="RPS">
+                <img src="../images/rps.png" alt="Rock Paper Scissors">
                 <p>Rock Paper Scissors</p>
             </div>
 
             <div class="game-pacmand" id="quiz">
-                <img src="../images/quiz.jpg" alt="Quiz">
+                <img src="../images/quiz.jpg" alt="Quiz Game">
                 <p>Quiz Game</p>
             </div>
 
@@ -47,27 +51,27 @@
             </div>
 
             <div class="game-pacmand" id="pacman">
-                <img src="../images/pacman.jpg" alt="pacman">
-                <p>pacman Game</p>
+                <img src="../images/pacman.png" alt="Pacman Game">
+                <p>Pacman Game</p>
             </div>
         </div>
-
+        <!-- Слайдер с информацией об играх -->
         <div class="info" id="info">
             <button class="slider-btn prev-btn" id="slide-left">&#10094;</button>
 
             <div class="info-in">
                 <div class="info-image">
-                    <img src="../images/pacman.jpg" alt="pacman Game" id="game-img">
+                    <img src="../images/rps.png" alt="Rock Paper Scissors" id="game-img">
                 </div>
 
                 <div class="info-zone">
-                    <h2 id="game-title">Futuristic Racing</h2>
+                    <h2 id="game-title">Rock Paper Scissors</h2>
                     <p class="game-info" id="game-desc">
-                        Drive a futuristic neon pacman at insane speeds!
+                        The classic game with a toxic-neon redesign. Choose your weapon, play against the computer, and win the cyber championship!
                     </p>
                     <div class="game-controls">
                         <span>Controls:</span>
-                        <span id="game-controls">Left / Right buttons on screen.</span>
+                        <span id="game-controls">Select Rock, Paper, or Scissors, then click 'Play Round'.</span>
                     </div>
                 </div>
             </div>
@@ -76,17 +80,18 @@
         </div>
     </div>
 
+    <!-- Подвал сайта со ссылками на все игры -->
     <footer class="footer" id="footer">
         <div class="footer-content">
             <div class="footer-info">
-                <div class="footer-logo">Logo
-                    <img src="" alt="">
+                <div class="footer-logo" onclick="openGame('../pages/main.html')">
+                    <span>Logo</span>
                 </div>
                 <div class="footer-games">
                     <h4>Our Games</h4>
                     <div class="games-list">
-                        <a href="minesweeper.html" >Minesweeper</a>
-                        <a href="rps.html" >Rock Paper Scissors</a>
+                        <a href="minesweeper.html">Minesweeper</a>
+                        <a href="rps.html">Rock Paper Scissors</a>
                         <a href="quiz.html">Quiz Game</a>
                         <a href="hangman.html">Hangman</a>
                         <a href="pacman.html">Pacman Game</a>

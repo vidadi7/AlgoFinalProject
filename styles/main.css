@@ -1,59 +1,11 @@
+/* Базовый сброс отступов и плавная прокрутка */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     scroll-behavior: smooth;
 }
-
-/* //////////////////////////////////////// NAV \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
-
-header {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    background-color: #0d0d11;
-}
-
-.navbar {
-    width: 100%;
-    max-width: 1200px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px;
-    margin-bottom: 30px;
-    border-bottom: 1px solid rgba(0, 240, 255, 0.1);
-}
-
-.logo {
-    cursor: pointer;
-    font-size: 24px;
-    font-weight: bold;
-    color: #00f0ff;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    text-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
-}
-
-.menu {
-    display: flex;
-    gap: 30px;
-}
-
-.menu .item {
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 16px;
-    font-weight: 500;
-    transition: color 0.3s ease;
-}
-
-.menu .item:hover {
-    color: #ff007f;
-}
-
-/* /////////////////////////////////////// BODY \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
-
+/* Основной фон и контейнер главной страницы */
 body {
     background-color: #0d0d11;
     font-family: 'Segoe UI', sans-serif;
@@ -74,6 +26,7 @@ body {
     flex-grow: 1;
 }
 
+/* Карточка главной игры */
 .best_game {
     background-color: #16161f;
     border: 1px solid rgba(0, 240, 255, 0.2);
@@ -96,19 +49,20 @@ body {
 
 .best_game img {
     width: 100%;
-    height: auto;
-    max-height: 300px;
+    height: 240px;
     object-fit: cover;
     border-radius: 12px;
+    display: block;
 }
 
+/* Сетка карточек остальных игр */
 .games {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 35px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
     width: 100%;
     max-width: 1200px;
-    margin-bottom: 80px;
+    margin-bottom: 60px;
 }
 
 .game-card,
@@ -116,7 +70,7 @@ body {
     background-color: #16161f;
     border: 1px solid rgba(255, 255, 255, 0.05);
     border-radius: 20px;
-    padding: 30px 25px;
+    padding: 20px;
     text-align: center;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -124,22 +78,24 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    min-width: 0;
 }
 
 .game-card:hover,
 .game-pacmand:hover {
     border-color: #00f0ff;
     box-shadow: 0 0 20px rgba(0, 240, 255, 0.35);
-    transform: translateY(-8px);
+    transform: translateY(-6px);
 }
 
 .game-card img,
 .game-pacmand img {
     width: 100%;
     height: 150px;
-    object-fit: contain;
+    object-fit: cover;
     border-radius: 12px;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
+    display: block;
 }
 
 .game-card p,
@@ -148,7 +104,7 @@ body {
     font-weight: 600;
     color: #ffffff;
 }
-
+/* Блок слайдера с описанием игры и управлением */
 .info {
     display: flex;
     align-items: center;
@@ -174,7 +130,7 @@ body {
 
 .info-image {
     flex: 1;
-    max-width: 400px;
+    max-width: 360px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -182,11 +138,11 @@ body {
 
 .info-image img {
     width: 100%;
-    height: auto;
-    max-height: 240px;
+    height: 200px;
     object-fit: cover;
     border-radius: 15px;
     border: 1px solid rgba(255, 255, 255, 0.05);
+    display: block;
 }
 
 .info-zone {
@@ -248,8 +204,7 @@ body {
     transform: scale(1.1);
 }
 
-/* //////////////////////////////////// FOOTER \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
-
+/* Подвал сайта */
 .footer {
     width: 100%;
     background-color: #0d0d11;
@@ -309,4 +264,16 @@ body {
 .games-list a:hover {
     color: #00f0ff;
     padding-left: 5px;
+}
+
+/* Адаптивность для экранов до 700px */
+@media (max-width: 700px) {
+    .info-in {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .info-zone {
+        text-align: center;
+    }
 }

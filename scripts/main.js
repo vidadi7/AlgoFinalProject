@@ -1,9 +1,11 @@
+// Карточки игр на главной странице
 const bestGame = document.querySelector('.best_game');
 const rps = document.getElementById('rps');
 const quiz = document.getElementById('quiz');
 const hangman = document.getElementById('hangman');
 const pacman = document.getElementById('pacman');
 
+// Переход на страницу выбранной игры
 function openGame(path) {
     window.location.href = path;
 }
@@ -29,7 +31,7 @@ hangman.onclick = function () {
 pacman.onclick = function () {
     openGame('../pages/pacman.html');
 };
-
+// Данные для нижнего слайдера игр
 const gamesData = [
     {
         title: "Rock Paper Scissors",
@@ -51,18 +53,18 @@ const gamesData = [
     },
     {
         title: "Pacman Game",
-        image: "../images/pacman.jpg",
-        desc: "Navigate the neon maze, collect dots, and dodge ghosts at high speed!",
-        controls: "Arrow keys or Left / Right buttons on screen."
+        image: "../images/pacman.png",
+        desc: "Collect all dots along the path and reach the flag.",
+        controls: "Arrow keys, WASD or buttons under the board."
     }
 ];
 
+// Переключение слайдов в нижнем блоке описания игр
 let currentIdx = 0;
 const img = document.getElementById("game-img");
 const title = document.getElementById("game-title");
 const desc = document.getElementById("game-desc");
 const control = document.getElementById("game-controls");
-
 const btnLeft = document.getElementById("slide-left");
 const btnRight = document.getElementById("slide-right");
 
@@ -75,18 +77,18 @@ function updateSlider(index) {
     control.textContent = game.controls;
 }
 
-btnLeft.addEventListener("click", () => {
+btnLeft.onclick = function () {
     currentIdx--;
     if (currentIdx < 0) {
         currentIdx = gamesData.length - 1;
     }
     updateSlider(currentIdx);
-});
+};
 
-btnRight.addEventListener("click", () => {
+btnRight.onclick = function () {
     currentIdx++;
     if (currentIdx >= gamesData.length) {
         currentIdx = 0;
     }
     updateSlider(currentIdx);
-});
+};

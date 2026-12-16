@@ -1,3 +1,4 @@
+// Элементы интерфейса шапки, подвала и игрового поля Minesweeper
 const navLogo = document.getElementById('nav-logo');
 const footerLogo = document.getElementById('footer-logo');
 const board = document.getElementById('board');
@@ -5,9 +6,11 @@ const timerText = document.getElementById('timer');
 const statusText = document.getElementById('status-text');
 const restartBtn = document.getElementById('restart-btn');
 
+// Параметры поля 9x9 и количество мин
 const size = 9;
 const minesCount = 10;
 
+// Состояние раунда и таймера
 let cells = [];
 let started = false;
 let ended = false;
@@ -25,6 +28,7 @@ footerLogo.onclick = function () {
 
 restartBtn.onclick = startGame;
 
+// Сброс таймера, счётчиков и создание кнопок-ячеек поля 9x9
 function startGame() {
     clearInterval(timerId);
     timerId = null;
@@ -60,12 +64,14 @@ function startGame() {
     }
 }
 
+// Расстановка мин после первого хода и подсчёт соседних мин вокруг клеток
 function addMines(firstR, firstC) {
     let left = minesCount;
     while (left > 0) {
         const r = Math.floor(Math.random() * size);
         const c = Math.floor(Math.random() * size);
         if (cells[r][c].mine) continue;
+        // Безопасная зона 3x3 вокруг первого клика
         if (Math.abs(r - firstR) <= 1 && Math.abs(c - firstC) <= 1) continue;
         cells[r][c].mine = true;
         left--;
@@ -88,7 +94,7 @@ function addMines(firstR, firstC) {
         }
     }
 }
-
+// Обработка клика: запуск таймера, проверка подрыва на мине и проверка победы
 function clickCell(r, c) {
     if (ended || cells[r][c].open) return;
 
@@ -120,6 +126,7 @@ function clickCell(r, c) {
     }
 }
 
+// Рекурсивное раскрытие пустых ячеек и вывод числа мин рядом
 function openCell(r, c) {
     if (r < 0 || r >= size || c < 0 || c >= size) return;
     const cell = cells[r][c];
@@ -144,6 +151,7 @@ function openCell(r, c) {
     }
 }
 
+// Показ всех мин при проигрыше
 function showMines() {
     for (let r = 0; r < size; r++) {
         for (let c = 0; c < size; c++) {
@@ -157,6 +165,7 @@ function showMines() {
 
 startGame();
 
+// Данные для нижнего слайдера игр
 const gamesData = [
     {
         title: "Rock Paper Scissors",
@@ -178,18 +187,18 @@ const gamesData = [
     },
     {
         title: "Pacman Game",
-        image: "../images/pacman.jpg",
-        desc: "Navigate the neon maze, collect dots, and dodge ghosts at high speed!",
-        controls: "Arrow keys or Left / Right buttons on screen."
+        image: "../images/pacman.png",
+        desc: "Collect all dots along the path and reach the flag.",
+        controls: "Arrow keys, WASD or buttons under the board."
     }
 ];
 
+// Переключение слайдов в нижнем блоке описания игр
 let currentIdx = 0;
 const img = document.getElementById("game-img");
 const title = document.getElementById("game-title");
 const desc = document.getElementById("game-desc");
 const control = document.getElementById("game-controls");
-
 const btnLeft = document.getElementById("slide-left");
 const btnRight = document.getElementById("slide-right");
 
@@ -202,18 +211,18 @@ function updateSlider(index) {
     control.textContent = game.controls;
 }
 
-btnLeft.addEventListener("click", () => {
+btnLeft.onclick = function () {
     currentIdx--;
     if (currentIdx < 0) {
         currentIdx = gamesData.length - 1;
     }
     updateSlider(currentIdx);
-});
+};
 
-btnRight.addEventListener("click", () => {
+btnRight.onclick = function () {
     currentIdx++;
     if (currentIdx >= gamesData.length) {
         currentIdx = 0;
     }
     updateSlider(currentIdx);
-});
+};

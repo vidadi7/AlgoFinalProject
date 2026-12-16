@@ -1,3 +1,4 @@
+// База вопросов, вариантов ответа и правильных ответов для Quiz
 const quizData = [
     {
         question: "Which HTML tag is the most appropriate for the main title of a web page?",
@@ -57,20 +58,22 @@ const checkBtn = document.querySelector('.check-btn');
 const result = document.querySelector('.result');
 
 let currentQuestion = 0;
-let user_choice = null;
+let userChoice = null;
 let score = 0;
 
+// Отрисовка текущего вопроса и вариантов ответа
 function Question() {
     const currentData = quizData[currentQuestion];
 
-    questions.innerHTML = `<h2>${currentQuestion + 1}. ${currentData.question}</h2>`;
-
+    questions.innerHTML = "<h2>" + (currentQuestion + 1) + ". " + currentData.question + "</h2>";
     answers.innerHTML = "";
-    user_choice = null;
+    userChoice = null;
     result.textContent = "";
 
-    currentData.options.forEach((optionText, index) => {
-        const val = (index + 1).toString();
+    for (let i = 0; i < currentData.options.length; i++) {
+        const optionText = currentData.options[i];
+        const val = (i + 1).toString();
+
         const label = document.createElement('label');
         label.className = 'answer';
 
@@ -81,21 +84,22 @@ function Question() {
         input.value = val;
 
         const span = document.createElement('span');
-        span.textContent = `${index + 1}) ${optionText}`;
+        span.textContent = (i + 1) + ") " + optionText;
 
         label.appendChild(input);
         label.appendChild(span);
 
-        input.addEventListener("change", () => {
-            user_choice = val;
-        });
+        input.onchange = function () {
+            userChoice = val;
+        };
 
         answers.appendChild(label);
-    });
+    }
 }
 
-checkBtn.addEventListener("click", () => {
-    if (user_choice === null) {
+// Проверка выбранного ответа, подсчёт очков и переход к следующему вопросу
+checkBtn.onclick = function () {
+    if (userChoice === null) {
         result.textContent = "Please select an answer!";
         result.style.color = "orange";
         return;
@@ -103,7 +107,7 @@ checkBtn.addEventListener("click", () => {
 
     const correct = quizData[currentQuestion].correct;
 
-    if (user_choice === correct) {
+    if (userChoice === correct) {
         result.textContent = "Correct! ✅";
         result.style.color = "#27ae60";
         score++;
@@ -112,8 +116,7 @@ checkBtn.addEventListener("click", () => {
         result.style.color = "#c0392b";
     }
 
-
-    setTimeout(() => {
+    setTimeout(function () {
         currentQuestion++;
         if (currentQuestion < quizData.length) {
             Question();
@@ -121,27 +124,25 @@ checkBtn.addEventListener("click", () => {
             showFinal();
         }
     }, 1000);
-});
+};
 
+// Итоговый результат квиза
 function showFinal() {
     questions.innerHTML = "<h2>Quiz Finished!</h2>";
-    answers.innerHTML = `<h3>Your result: ${score} out of ${quizData.length}</h3>`;
+    answers.innerHTML = "<h3>Your result: " + score + " out of " + quizData.length + "</h3>";
     checkBtn.style.display = "none";
+
     if (score >= 5) {
-        result.style.color = "green"
+        result.style.color = "green";
         result.textContent = "Good!";
-    }
-    else {
-        result.style.color = "red"
+    } else {
+        result.style.color = "red";
         result.textContent = "Bad!";
     }
 }
 
 Question();
-
-
-
-
+// Данные для нижнего слайдера игр
 const gamesData = [
     {
         title: "Rock Paper Scissors",
@@ -162,47 +163,46 @@ const gamesData = [
         controls: "Click letters on the virtual keyboard."
     },
     {
-        title: "Futuristic Racing",
-        image: "../images/pacman.jpg",
-        desc: "Drive a futuristic neon pacman at insane speeds!",
-        controls: "Left / Right buttons on screen."
+        title: "Pacman Game",
+        image: "../images/pacman.png",
+        desc: "Collect all dots along the path and reach the flag.",
+        controls: "Arrow keys, WASD or buttons under the board."
     }
 ];
 
-
+// Переключение слайдов в нижнем блоке описания игр
 let currentIdx = 0;
 const imgElement = document.getElementById("game-img");
 const titleElement = document.getElementById("game-title");
 const descElement = document.getElementById("game-desc");
 const controlsElement = document.getElementById("game-controls");
-
 const btnLeft = document.getElementById("slide-left");
 const btnRight = document.getElementById("slide-right");
 
 function updateSlider(index) {
     const game = gamesData[index];
     imgElement.src = game.image;
+    imgElement.alt = game.title;
     titleElement.textContent = game.title;
     descElement.textContent = game.desc;
     controlsElement.textContent = game.controls;
 }
 
-btnLeft.addEventListener("click", () => {
+btnLeft.onclick = function () {
     currentIdx--;
     if (currentIdx < 0) {
         currentIdx = gamesData.length - 1;
     }
     updateSlider(currentIdx);
-});
+};
 
-btnRight.addEventListener("click", () => {
+btnRight.onclick = function () {
     currentIdx++;
     if (currentIdx >= gamesData.length) {
         currentIdx = 0;
     }
     updateSlider(currentIdx);
-});
-
+};
 
 function openGame(path) {
     window.location.href = path;

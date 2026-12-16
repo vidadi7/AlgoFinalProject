@@ -4,16 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Проверь, что файл лежит именно по пути ../styles/pacman.css -->
     <link rel="stylesheet" href="../styles/pacman.css">
-    <title>Pacman game</title>
+    <title>Pacman</title>
 </head>
 
 <body>
+    <!-- Шапка навигации -->
     <header>
         <nav class="navbar">
-            <div class="logo">
-                <img src="" alt="">
-                <p onclick="openGame('../pages/main.html')">logo</p>
+            <div class="logo" id="nav-logo">
+                <img src="../images/logo.png" alt="">
+                <p>logo</p>
             </div>
 
             <div class="menu">
@@ -22,57 +24,66 @@
             </div>
         </nav>
     </header>
+    <main class="game-wrapper">
+        <!-- Панель Pacman: счёт, рестарт, сетка #board и кнопки хода -->
+        <div class="game-panel">
+            <h1>Pacman</h1>
 
-    <div class="container">
-
-        <div class="row">
-            <p id="status">1200</p>
-            <div class="path">
-                <img src="https://imgs.search.brave.com/9JrKj9sjxSVgYnSyplLblXczvm9FcibStXgqS6baBzc/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9jZG4t/aWNvbnMtcG5nLmZy/ZWVwaWsuY29tLzI1/Ni80MTYvNDE2Nzc2/LnBuZz9zZW10PWFp/c193aGl0ZV9sYWJl/bA"
-                    alt="pacman" id="pacman">
+            <div class="stats-group">
+                <div class="stat-box">Score: <span id="score">0</span></div>
+                <button type="button" id="restart-btn" class="restart-btn">Restart</button>
             </div>
-            <div class="event_btn">
-                <button id="left">left</button>
-                <button id="right">right</button>
+
+            <div id="status-text" class="status-text"></div>
+            <div id="board" class="board"></div>
+
+            <!-- Кнопки управления для мыши и тач-экранов -->
+            <div class="mobile-controls">
+                <button type="button" class="ctrl-btn" id="btn-up">&#9650;</button>
+                <div class="ctrl-row">
+                    <button type="button" class="ctrl-btn" id="btn-left">&#9664;</button>
+                    <button type="button" class="ctrl-btn" id="btn-down">&#9660;</button>
+                    <button type="button" class="ctrl-btn" id="btn-right">&#9654;</button>
+                </div>
             </div>
         </div>
-
+        <!-- Слайдер описания игр -->
         <div class="info" id="info">
             <button class="slider-btn prev-btn" id="slide-left">&#10094;</button>
 
             <div class="info-in">
                 <div class="info-image">
-                    <img src="../images/pacman.jpg" alt="pacman Game" id="game-img">
+                    <img src="../images/pacman.png" alt="Pacman Game" id="game-img">
                 </div>
 
                 <div class="info-zone">
-                    <h2 id="game-title">Futuristic Racing</h2>
+                    <h2 id="game-title">Pacman Game</h2>
                     <p class="game-info" id="game-desc">
-                        Drive a futuristic neon pacman at insane speeds!
-                        track, and set the best lap time.
+                        Collect all dots along the path and reach the flag.
                     </p>
                     <div class="game-controls">
                         <span>Controls:</span>
-                        <span id="slider-game-controls">Left / Right buttons on screen.</span>
+                        <span id="game-controls">Arrow keys, WASD or buttons under the board.</span>
                     </div>
                 </div>
             </div>
 
             <button class="slider-btn next-btn" id="slide-right">&#10095;</button>
         </div>
+    </main>
 
-    </div>
+    <!-- Подвал сайта -->
     <footer class="footer" id="footer">
         <div class="footer-content">
             <div class="footer-info">
-                <div class="footer-logo">Logo
-                    <img src="" alt="">
+                <div class="footer-logo" id="footer-logo">
+                    <span>Logo</span>
                 </div>
                 <div class="footer-games">
                     <h4>Our Games</h4>
                     <div class="games-list">
-                        <a href="minesweeper.html" >Minesweeper</a>
-                        <a href="rps.html" >Rock Paper Scissors</a>
+                        <a href="minesweeper.html">Minesweeper</a>
+                        <a href="rps.html">Rock Paper Scissors</a>
                         <a href="quiz.html">Quiz Game</a>
                         <a href="hangman.html">Hangman</a>
                         <a href="pacman.html">Pacman Game</a>
@@ -82,6 +93,7 @@
         </div>
     </footer>
 
+    <!-- Подключение логики Pacman -->
     <script src="../scripts/pacman.js"></script>
 </body>
 

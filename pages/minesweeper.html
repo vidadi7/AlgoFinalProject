@@ -4,16 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- <link rel="stylesheet" href="../styles/minesweeper.css"> -->
-    <link rel="stylesheet" href="minesweeper.css">
+    <!-- Стили страницы Minesweeper -->
+    <link rel="stylesheet" href="../styles/minesweeper.css">
     <title>Minesweeper</title>
 </head>
 
 <body>
     <header>
         <nav class="navbar">
+            <!-- Логотип для возврата на главную (обработчик в minesweeper.js) -->
             <div class="logo" id="nav-logo">
-                <img src="" alt="">
+                <img src="../images/logo.png" alt="">
                 <p>logo</p>
             </div>
 
@@ -25,6 +26,7 @@
     </header>
 
     <main class="game-wrapper">
+        <!-- Панель сапёра: счётчик мин, таймер, рестарт и контейнер поля #board -->
         <div class="game-panel">
             <h1>Minesweeper</h1>
 
@@ -38,22 +40,23 @@
             <div id="board" class="board"></div>
         </div>
 
+        <!-- Слайдер описания игр -->
         <div class="info" id="info">
             <button class="slider-btn prev-btn" id="slide-left">&#10094;</button>
 
             <div class="info-in">
                 <div class="info-image">
-                    <img src="../images/pacman.jpg" alt="pacman Game" id="game-img">
+                    <img src="../images/rps.png" alt="Rock Paper Scissors" id="game-img">
                 </div>
 
                 <div class="info-zone">
-                    <h2 id="game-title">Futuristic Racing</h2>
+                    <h2 id="game-title">Rock Paper Scissors</h2>
                     <p class="game-info" id="game-desc">
-                        Drive a futuristic neon pacman at insane speeds!
+                        The classic game with a toxic-neon redesign. Choose your weapon, play against the computer, and win the cyber championship!
                     </p>
                     <div class="game-controls">
                         <span>Controls:</span>
-                        <span id="game-controls">Left / Right buttons on screen.</span>
+                        <span id="game-controls">Select Rock, Paper, or Scissors, then click 'Play Round'.</span>
                     </div>
                 </div>
             </div>
@@ -65,8 +68,8 @@
     <footer class="footer" id="footer">
         <div class="footer-content">
             <div class="footer-info">
-                <div class="footer-logo" id="footer-logo">Logo
-                    <img src="" alt="">
+                <div class="footer-logo" id="footer-logo">
+                    <span>Logo</span>
                 </div>
                 <div class="footer-games">
                     <h4>Our Games</h4>
@@ -82,8 +85,7 @@
         </div>
     </footer>
 
-    <!-- <script src="../scripts/minesweeper.js"></script> -->
-    <script src="minesweeper.js"></script>
+    <script src="../scripts/minesweeper.js"></script>
 </body>
 
 </html>

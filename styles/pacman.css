@@ -1,12 +1,22 @@
+/* Сброс отступов и плавный скролл */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', sans-serif;
-
+    scroll-behavior: smooth;
 }
 
-/* //////////////////////////////////////// NAV \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
+/* Тёмный фон всей страницы и шрифт */
+body {
+    background-color: #0d0d11;
+    font-family: 'Segoe UI', sans-serif;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 header {
     width: 100%;
     display: flex;
@@ -21,12 +31,15 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 20px;
-    margin-bottom: 10px;
+    margin-bottom: 30px;
     border-bottom: 1px solid rgba(0, 240, 255, 0.1);
 }
 
 .logo {
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-size: 24px;
     font-weight: bold;
     color: #00f0ff;
@@ -51,101 +64,165 @@ header {
 .menu .item:hover {
     color: #ff007f;
 }
-
-/* /////////////////////////////////////// BODY \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
-
-body {
-    background-color: #0d0d11;
-}
-
-.container {
-    color: #ffffff;
+.game-wrapper {
+    width: 100%;
+    max-width: 1200px;
+    padding: 10px 20px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    background-color: #0d0d11;
-    margin: 30px 0;
+    gap: 60px;
+    flex-grow: 1;
 }
 
-.row {
-    max-width: 1300px;
-    width: 95%;
-    height: 420px;
+.game-panel {
     background-color: #16161f;
-    border-radius: 20px;
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    max-width: 100%;
+}
+
+.game-panel h1 {
+    font-size: 28px;
+    color: #00f0ff;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.stats-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.restart-btn {
+    background-color: #1f1f2e;
+    color: #ffffff;
+    border: 1px solid rgba(255, 0, 127, 0.45);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.restart-btn:hover {
+    background-color: #ff007f;
+}
+
+.stat-box {
+    background-color: #0d0d11;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: #bbbbcc;
+}
+
+.stat-box span {
+    color: #00f0ff;
+    font-weight: 700;
+}
+
+.status-text {
+    font-size: 14px;
+    color: #bbbbcc;
+    min-height: 20px;
+    text-align: center;
+}
+
+.status-text.win {
+    color: #00f0ff;
+    font-weight: 700;
+}
+
+/* Сетка поля в 10 колонок (именно она превращает столбик точек в поле) */
+.board {
+    display: grid;
+    grid-template-columns: repeat(10, auto);
+    gap: 6px;
+    padding: 18px;
+    background-color: #0d0d11;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 240, 255, 0.15);
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.cell {
+    width: 38px;
+    height: 38px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 10px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
-    position: relative;
-    margin: 10px 0 60px 0;
-}
-
-.path {
-    height: 120px;
-    border-top: 2px dashed rgba(255, 255, 255, 0.1);
-    border-bottom: 2px dashed rgba(255, 255, 255, 0.1);
-    background-color: #0d0d11;
-    width: 100%;
-    display: flex;
-    align-items: center;
-}
-
-.path img {
-    width: 110px;
-    transition: all 0.8s ease;
-}
-
-.event_btn {
-    position: absolute;
-    bottom: 30px;
-    display: flex;
-    gap: 20px;
-}
-
-#left,
-#right {
-    font-size: 1.1rem;
+    font-size: 20px;
     font-weight: bold;
-    color: #ffffff;
-    border: none;
-    padding: 12px 25px;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: all 0.3s ease;
 }
 
-#left {
-    background: linear-gradient(135deg, #00f0ff, #0072ff);
-    box-shadow: 0 4px 15px rgba(0, 240, 255, 0.3);
+.dot {
+    color: #ffe600;
 }
 
-#left:hover {
-    transform: scale(1.05);
-}
-
-#right {
-    background: linear-gradient(135deg, #ff007f, #a100ff);
-    box-shadow: 0 4px 15px rgba(255, 0, 127, 0.3);
-}
-
-#right:hover {
-    transform: scale(1.05);
-}
-
-#status {
-    position: absolute;
-    top: 20px;
-    right: 30px;
-    margin: 0;
-    font-size: 1.2rem;
-    font-weight: 600;
+.flag {
     color: #ff007f;
-    text-shadow: 0 0 10px rgba(255, 0, 127, 0.4);
+    font-size: 24px;
 }
 
+.pacman {
+    width: 32px;
+    height: 32px;
+    background-color: #ffe600;
+    border-radius: 50%;
+    clip-path: polygon(100% 20%, 50% 50%, 100% 80%, 100% 100%, 0 100%, 0 0, 100% 0);
+}
+
+.pac-left {
+    transform: rotate(180deg);
+}
+
+.pac-up {
+    transform: rotate(-90deg);
+}
+
+.pac-down {
+    transform: rotate(90deg);
+}
+
+.mobile-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.ctrl-row {
+    display: flex;
+    gap: 6px;
+}
+
+.ctrl-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 240, 255, 0.25);
+    background-color: #1f1f2e;
+    color: #00f0ff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.ctrl-btn:active {
+    background-color: #00f0ff;
+    color: #0d0d11;
+}
 .info {
     display: flex;
     align-items: center;
@@ -155,9 +232,9 @@ body {
     border-radius: 25px;
     max-width: 1200px;
     width: 100%;
-    margin-bottom: 60px;
+    margin-bottom: 40px;
     padding: 30px 20px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(0, 240, 255, 0.05);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
 }
 
 .info-in {
@@ -171,7 +248,7 @@ body {
 
 .info-image {
     flex: 1;
-    max-width: 400px;
+    max-width: 360px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -179,11 +256,11 @@ body {
 
 .info-image img {
     width: 100%;
-    height: auto;
-    max-height: 240px;
+    height: 200px;
     object-fit: cover;
     border-radius: 15px;
     border: 1px solid rgba(255, 255, 255, 0.05);
+    display: block;
 }
 
 .info-zone {
@@ -197,7 +274,6 @@ body {
     font-size: 28px;
     font-weight: 700;
     color: #ffffff;
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
     margin-bottom: 10px;
 }
 
@@ -234,18 +310,13 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.3s ease;
     flex-shrink: 0;
 }
 
 .slider-btn:hover {
     background: #00f0ff;
     color: #0d0d11;
-    box-shadow: 0 0 15px rgba(0, 240, 255, 0.6);
-    transform: scale(1.1);
 }
-
-/* //////////////////////////////////// FOOTER \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
 
 .footer {
     width: 100%;
@@ -261,18 +332,15 @@ body {
     width: 100%;
     max-width: 1200px;
     padding: 0 20px;
+}
+
+.footer-info {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     flex-wrap: wrap;
     gap: 40px;
-}
-
-.footer-info {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    max-width: 300px;
+    width: 100%;
 }
 
 .footer-logo {
@@ -281,7 +349,6 @@ body {
     font-weight: bold;
     color: #00f0ff;
     letter-spacing: 1.5px;
-    text-shadow: 0 0 8px rgba(0, 240, 255, 0.2);
 }
 
 .footer-games h4 {
@@ -309,4 +376,33 @@ body {
 .games-list a:hover {
     color: #00f0ff;
     padding-left: 5px;
+}
+
+@media (max-width: 600px) {
+    .cell {
+        width: 26px;
+        height: 26px;
+        font-size: 15px;
+    }
+
+    .pacman {
+        width: 22px;
+        height: 22px;
+    }
+
+    .info-in {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .info-zone {
+        text-align: center;
+    }
+
+    .footer-info {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 25px;
+    }
 }
